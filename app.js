@@ -347,9 +347,9 @@ function maintenanceCards(form, language) {
     .map(
       (item) => `
         <td class="stack-column" width="50%" style="padding:6px;vertical-align:top;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #dbe4a6;border-radius:10px;background:#fbfff0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fbfff0" style="border-collapse:collapse;border:1px solid #dbe4a6;border-radius:10px;background-color:#fbfff0;">
             <tr>
-              <td style="padding:15px 16px;">
+              <td bgcolor="#fbfff0" style="padding:15px 16px;background-color:#fbfff0;">
                 <p style="margin:0 0 4px;color:#000000;font-family:Arial,sans-serif;font-size:14px;font-weight:700;">${escapeHtml(labels[item][0])}</p>
                 <p style="margin:0;color:#58602d;font-family:Arial,sans-serif;font-size:12px;line-height:1.45;">${escapeHtml(labels[item][1])}</p>
               </td>
@@ -366,6 +366,10 @@ function maintenanceCards(form, language) {
     .join("");
 }
 
+function emailButton(url, label) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="${BRAND.lime}" style="background-color:${BRAND.lime};border:1px solid #536300;border-radius:999px;padding:11px 18px;"><a href="${url}" style="color:#111111;font-family:Arial,sans-serif;font-size:14px;font-weight:700;text-decoration:underline;">${label}</a></td></tr></table>`;
+}
+
 function buildEmail() {
   const data = getData(emailForm);
   const language = DOCUMENT_COPY[data.emailLanguage] ? data.emailLanguage : "es";
@@ -378,28 +382,28 @@ function buildEmail() {
   const pending = lines(data.pendingItems);
   const maintenance = maintenanceCards(emailForm, language);
   const reportBlock = data.reportDelivery === "attached"
-    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:24px 0;background:#fbfff0;border:1px solid #dbe4a6;border-radius:10px;"><tr><td style="padding:18px 20px;"><p style="margin:0 0 6px;color:#000000;font-family:Arial,sans-serif;font-size:14px;font-weight:700;">${copy.reportAttached}</p><p style="margin:0;color:#4f5830;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;">${copy.reportAttachedText}</p></td></tr></table>`
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fbfff0" style="border-collapse:collapse;margin:24px 0;background-color:#fbfff0;border:1px solid #dbe4a6;border-radius:10px;"><tr><td bgcolor="#fbfff0" style="padding:18px 20px;background-color:#fbfff0;"><p style="margin:0 0 6px;color:#000000;font-family:Arial,sans-serif;font-size:14px;font-weight:700;">${copy.reportAttached}</p><p style="margin:0;color:#4f5830;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;">${copy.reportAttachedText}</p></td></tr></table>`
     : data.reportDelivery === "linked" && reportUrl
-      ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:24px 0;background:#fbfff0;border:1px solid #dbe4a6;border-radius:10px;"><tr><td style="padding:18px 20px;"><p style="margin:0 0 12px;color:#000000;font-family:Arial,sans-serif;font-size:14px;font-weight:700;">${copy.reportOf}: ${escapeHtml(reportMonth)}</p><a href="${escapeHtml(reportUrl)}" style="display:inline-block;border-radius:999px;background:#000000;color:${BRAND.lime};font-family:Arial,sans-serif;font-size:14px;font-weight:700;text-decoration:none;padding:11px 18px;">${copy.viewReport}</a></td></tr></table>`
+      ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fbfff0" style="border-collapse:collapse;margin:24px 0;background-color:#fbfff0;border:1px solid #dbe4a6;border-radius:10px;"><tr><td bgcolor="#fbfff0" style="padding:18px 20px;background-color:#fbfff0;"><p style="margin:0 0 12px;color:#000000;font-family:Arial,sans-serif;font-size:14px;font-weight:700;">${copy.reportOf}: ${escapeHtml(reportMonth)}</p>${emailButton(escapeHtml(reportUrl), copy.viewReport)}</td></tr></table>`
       : data.reportDelivery === "pending"
-        ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:24px 0;background:#f5f8f8;border-left:4px solid ${BRAND.cyan};"><tr><td style="padding:18px 20px;"><p style="margin:0 0 6px;color:#000000;font-family:Arial,sans-serif;font-size:13px;font-weight:700;">${copy.reportPending}</p><p style="margin:0;color:#343b3c;font-family:Arial,sans-serif;font-size:15px;line-height:1.65;">${copy.reportPendingText}</p></td></tr></table>`
+        ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f5f8f8" style="border-collapse:collapse;margin:24px 0;background-color:#f5f8f8;border-left:4px solid ${BRAND.cyan};"><tr><td bgcolor="#f5f8f8" style="padding:18px 20px;background-color:#f5f8f8;"><p style="margin:0 0 6px;color:#000000;font-family:Arial,sans-serif;font-size:13px;font-weight:700;">${copy.reportPending}</p><p style="margin:0;color:#343b3c;font-family:Arial,sans-serif;font-size:15px;line-height:1.65;">${copy.reportPendingText}</p></td></tr></table>`
         : "";
   const articleBlock = data.articleTitle
     ? `
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:28px 0;background:#000000;border-radius:12px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#000000" style="border-collapse:collapse;margin:28px 0;background-color:#000000;border-radius:12px;">
         <tr>
-          <td style="padding:26px;">
+          <td bgcolor="#000000" style="padding:26px;background-color:#000000;">
             <p style="margin:0 0 8px;color:${BRAND.cyan};font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">${copy.articleMonth}</p>
             <h2 style="margin:0 0 12px;color:${BRAND.lime};font-family:Arial,sans-serif;font-size:22px;line-height:1.25;">${escapeHtml(data.articleTitle)}</h2>
             ${data.articleSummary ? `<p style="margin:0 0 18px;color:#d7e5e2;font-family:Arial,sans-serif;font-size:15px;line-height:1.65;">${escapeHtml(data.articleSummary)}</p>` : ""}
-            ${articleUrl ? `<a href="${escapeHtml(articleUrl)}" style="display:inline-block;border-radius:999px;background:${BRAND.lime};color:#000000;font-family:Arial,sans-serif;font-size:14px;font-weight:700;text-decoration:none;padding:12px 20px;">${copy.readArticle}</a>` : ""}
+            ${articleUrl ? emailButton(escapeHtml(articleUrl), copy.readArticle) : ""}
           </td>
         </tr>
       </table>`
     : "";
 
   const noticeBlock = data.noticeText
-    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:24px 0;background:#f5f8f8;border-left:4px solid ${BRAND.cyan};"><tr><td style="padding:18px 20px;"><p style="margin:0 0 6px;color:#000000;font-family:Arial,sans-serif;font-size:13px;font-weight:700;">${copy.importantNote}</p><p style="margin:0;color:#343b3c;font-family:Arial,sans-serif;font-size:15px;line-height:1.65;">${escapeHtml(data.noticeText)}</p></td></tr></table>`
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f5f8f8" style="border-collapse:collapse;margin:24px 0;background-color:#f5f8f8;border-left:4px solid ${BRAND.cyan};"><tr><td bgcolor="#f5f8f8" style="padding:18px 20px;background-color:#f5f8f8;"><p style="margin:0 0 6px;color:#000000;font-family:Arial,sans-serif;font-size:13px;font-weight:700;">${copy.importantNote}</p><p style="margin:0;color:#343b3c;font-family:Arial,sans-serif;font-size:15px;line-height:1.65;">${escapeHtml(data.noticeText)}</p></td></tr></table>`
     : "";
 
   const pendingBlock = pending.length
@@ -416,39 +420,39 @@ function buildEmail() {
     @media only screen and (max-width:620px){.email-shell{width:100%!important}.content-pad{padding-left:22px!important;padding-right:22px!important}.stack-column{display:block!important;width:100%!important}.email-title{font-size:30px!important}}
   </style>
 </head>
-<body style="margin:0;padding:0;background:#edf1f2;">
+<body style="margin:0;padding:0;background-color:#edf1f2;">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${copy.preheader}: ${escapeHtml(reportMonth)}.</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#edf1f2;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#edf1f2" style="border-collapse:collapse;background-color:#edf1f2;">
     <tr><td align="center" style="padding:30px 12px;">
-      <table role="presentation" class="email-shell" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;border-collapse:separate;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(30,40,40,.12);">
-        <tr><td style="height:6px;background:linear-gradient(90deg,${BRAND.lime},${BRAND.cyan});font-size:0;line-height:0;">&nbsp;</td></tr>
+      <table role="presentation" class="email-shell" width="600" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="width:600px;max-width:600px;border-collapse:separate;background-color:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(30,40,40,.12);">
+        <tr><td bgcolor="${BRAND.lime}" style="height:6px;background-color:${BRAND.lime};background-image:linear-gradient(90deg,${BRAND.lime},${BRAND.cyan});font-size:0;line-height:0;">&nbsp;</td></tr>
         <tr>
-          <td class="content-pad" style="padding:26px 34px;background:#000000;">
+          <td class="content-pad" bgcolor="#000000" style="padding:26px 34px;background-color:#000000;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
               <td><a href="${siteUrl}"><img src="${BRAND.logo}" width="74" height="74" alt="ElPuas Digital Crafts" style="display:block;width:74px;height:74px;border:0;object-fit:contain;"></a></td>
               <td align="right" style="color:${BRAND.cyan};font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">${copy.reportTitle}<br><span style="color:${BRAND.lime};font-size:14px;">${escapeHtml(reportMonth)}</span></td>
             </tr></table>
           </td>
         </tr>
-        <tr><td class="content-pad" style="padding:38px 34px 12px;">
-          <p style="margin:0 0 12px;color:${BRAND.cyan};font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;">${copy.maintenanceSupport}</p>
+        <tr><td class="content-pad" bgcolor="#ffffff" style="padding:38px 34px 12px;background-color:#ffffff;">
+          <p style="margin:0 0 12px;color:#17696b;font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;">${copy.maintenanceSupport}</p>
           <h1 class="email-title" style="margin:0 0 22px;color:#000000;font-family:Arial,sans-serif;font-size:38px;line-height:1.08;letter-spacing:-1.4px;">${copy.emailHero}</h1>
           <p style="margin:0 0 18px;color:#111111;font-family:Arial,sans-serif;font-size:16px;line-height:1.7;">${escapeHtml(data.greeting)}</p>
           ${data.clientName ? `<p style="margin:0 0 18px;color:#111111;font-family:Arial,sans-serif;font-size:16px;line-height:1.7;">${copy.clientIntro} <strong>${escapeHtml(data.clientName)}</strong>.</p>` : ""}
           <p style="margin:0;color:#343b3c;font-family:Arial,sans-serif;font-size:15px;line-height:1.7;">${escapeHtml(data.statusText)}</p>
         </td></tr>
         ${maintenance ? `<tr><td class="content-pad" style="padding:18px 28px 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${maintenance}</table></td></tr>` : ""}
-        <tr><td class="content-pad" style="padding:10px 34px 38px;">
+        <tr><td class="content-pad" bgcolor="#ffffff" style="padding:10px 34px 38px;background-color:#ffffff;">
           ${reportBlock}
           ${noticeBlock}
           ${articleBlock}
           ${pendingBlock}
           ${data.closingText ? `<p style="margin:30px 0 18px;color:#343b3c;font-family:Arial,sans-serif;font-size:15px;line-height:1.7;">${formatText(data.closingText)}</p>` : ""}
           ${paymentUrl ? `<a href="${escapeHtml(paymentUrl)}" style="display:inline-block;margin:0 8px 10px 0;border-radius:999px;background:#0070ba;color:#ffffff;font-family:Arial,sans-serif;font-size:14px;font-weight:700;text-decoration:none;padding:12px 20px;">${copy.payWithPayPal}</a>` : ""}
-          <a href="${BRAND.calendar}" style="display:inline-block;border-radius:999px;background:#000000;color:${BRAND.lime};font-family:Arial,sans-serif;font-size:14px;font-weight:700;text-decoration:none;padding:12px 20px;">${copy.scheduleCall}</a>
+          ${emailButton(BRAND.calendar, copy.scheduleCall)}
           <p style="margin:26px 0 0;color:#000000;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;"><strong>Alfredo Navas Fernandini</strong><br><span style="color:#596263;">CTO · ElPuas Digital Crafts</span><br><a href="${BRAND.personalWebsite}" style="color:#246f72;text-decoration:none;">elpuas.com</a><br><a href="${siteUrl}" style="color:#246f72;text-decoration:none;">elpuasdigitalcrafts.com</a><br><a href="mailto:${BRAND.email}" style="color:#246f72;text-decoration:none;">${BRAND.email}</a><br><span style="color:#596263;">${BRAND.phone}</span></p>
         </td></tr>
-        <tr><td class="content-pad" style="padding:24px 34px;background:#000000;text-align:center;">
+        <tr><td class="content-pad" bgcolor="#000000" style="padding:24px 34px;background-color:#000000;text-align:center;">
           <p style="margin:0 0 7px;color:${BRAND.lime};font-family:Arial,sans-serif;font-size:14px;font-weight:700;">${copy.tagline}</p>
           <p style="margin:0;color:#a8c5c2;font-family:Arial,sans-serif;font-size:12px;line-height:1.6;"><a href="${siteUrl}" style="color:${BRAND.cyan};text-decoration:none;">elpuasdigitalcrafts.com</a> · ${BRAND.phone}</p>
         </td></tr>
